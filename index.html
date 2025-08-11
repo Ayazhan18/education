@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Аналитика школ Алматы</title>
+
+  <link rel="stylesheet" href="styles.css"/>
+
+  <!-- MapLibre -->
+  <link href="https://unpkg.com/maplibre-gl@2.4.0/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@2.4.0/dist/maplibre-gl.js"></script>
+
+  <!-- turf.js (для bbox и центров) -->
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Аналитика образования и школ г. Алматы</h1>
+  </header>
+
+  <section class="filters">
+    <label for="yearSelect">Год:</label>
+    <select id="yearSelect"></select>
+
+    <label for="districtSelect">Район:</label>
+    <select id="districtSelect"></select>
+
+    <label for="typeSelect">Тип школы:</label>
+    <select id="typeSelect"></select>
+  </section>
+
+  <section class="kpi-cards">
+    <div class="card">
+      <span id="totalSchools">0</span>
+      <p>Школ всего</p>
+    </div>
+    <div class="card">
+      <span id="comfortSchools">0</span>
+      <p>Комфортных школ</p>
+    </div>
+    <div class="card">
+      <span id="publicSchools">0</span>
+      <p>Гос. школ</p>
+    </div>
+    <div class="card">
+      <span id="privateSchools">0</span>
+      <p>Частных школ</p>
+    </div>
+    <div class="card">
+      <span id="avgDeficit">0</span>
+      <p>Средний дефицит</p>
+    </div>
+    <div class="card">
+      <span id="avgSurplus">0</span>
+      <p>Средний профицит</p>
+    </div>
+  </section>
+
+  <main class="content">
+    <section id="map-section">
+      <div id="map"></div>
+    </section>
+    <section class="chart-container">
+      <h3>Распределение школ по категориям и районам</h3>
+      <canvas id="districtStackedBars" height="50"></canvas>
+    </section>
+    <section class="chart-container">
+      <h3>Дефицит по годам</h3>
+      <canvas id="deficitChart" height="220"></canvas>
+    </section>
+  </main>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
